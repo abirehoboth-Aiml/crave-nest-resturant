@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crave Nest | Fresh Bites, Pure Taste</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root{--g:#075541;--y:#FFDF36;--w:#FFFDF4;--t:#171717}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Poppins,sans-serif;background:var(--w);color:var(--t);line-height:1.6}
+h1,h2,.logo{font-family:Fraunces,serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:5;background:var(--g);color:var(--w);display:flex;align-items:center;gap:20px;padding:14px 5%}
+.logo{font-size:1.5rem;color:var(--y);margin-right:auto}
+#links{display:flex;gap:18px;font-size:.9rem}
+.icon{background:none;border:0;color:inherit;font-size:1.15rem;cursor:pointer}
+#burger{display:none}
+#search{display:none;width:min(420px,90vw);position:absolute;right:5%;top:calc(100% + 8px);padding:12px 16px;border:1px solid #ddd;border-radius:12px;background:#fff;color:var(--t);font:inherit;box-shadow:0 6px 20px #0002;z-index:7}
+#search.open{display:block}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:88vh}
+.hero>div{padding:50px 10%;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.hero>div{min-width:0}
+.left{background:var(--g);color:var(--w);align-items:flex-start;animation:in .8s both}
+.right{background:var(--y);align-items:center;text-align:center}
+h1{font-size:clamp(2.2rem,4.2vw,3.8rem)}
+h2{font-size:2rem;margin-bottom:20px;color:var(--g)}
+.btn{display:inline-block;background:var(--y);color:var(--t);border:0;border-radius:40px;padding:11px 22px;font:600 .9rem Poppins,sans-serif;cursor:pointer}
+.btn.dark{background:var(--g);color:#fff}
+.pic{display:grid;place-items:center;position:relative;overflow:hidden;font-size:4rem}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-illustration{width:100%;max-width:440px;aspect-ratio:4/3}
+.hero-illustration .restaurant-cartoon{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent}
+.feature{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:12px;text-align:left}
+.feature .pic{width:90px;height:90px;border-radius:14px;background:#fff3a8;animation:float 4s ease-in-out infinite}
+.feature .pic img{object-fit:contain}
+section{padding:70px 5%}
+.alt{background:#f5f2e4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px #0755411a;transition:transform .2s}
+.card:hover{transform:translateY(-5px)}
+.card .pic{height:160px;background:#fff3a8}
+.card div.body{padding:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.chips button.on{background:var(--g);color:#fff}
+.offer{background:var(--g);color:#fff;border-radius:18px;padding:24px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:700px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #bbb;border-radius:10px;font:inherit}
+.full{grid-column:1/-1}
+iframe{width:100%;height:340px;border:0;border-radius:18px;background:#e8e5d8;margin:18px 0}
+.food-card .pic{height:auto;aspect-ratio:3/2}
+.food-card .pic img{object-position:center}
+.food-card-7 .pic img{object-position:center 58%}
+.gallery-filters{display:flex;gap:10px;flex-wrap:wrap;margin:-4px 0 24px}
+.gallery-filters button{border:0}
+.gallery-grid .card{cursor:pointer}
+.gallery-grid .card .pic{height:220px;background:#f5f2e4}
+.gallery-grid .card img{transition:transform .35s}
+.gallery-grid .card:hover img{transform:scale(1.06)}
+.gallery-grid .body p{color:#555;font-size:.9rem}
+#galleryViewer{width:min(900px,92vw);max-height:90vh;margin:auto;border:0;border-radius:18px;padding:0;background:#fff;overflow:hidden}
+#galleryViewer::backdrop{background:#000b}
+.viewer-image{display:block;width:100%;height:min(65vh,600px);object-fit:cover;background:#f5f2e4}
+.viewer-content{padding:18px 22px}
+.viewer-controls{display:flex;gap:10px;align-items:center}
+.viewer-controls .icon{color:var(--g);padding:8px}
+.viewer-close{margin-left:auto}
+footer{background:var(--g);color:var(--w);padding:40px 5% 90px}
+#float{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;font-size:2rem;z-index:6;transition:transform .2s;box-shadow:0 3px 12px #0003}
+#float:hover{transform:scale(1.12)}
+#cart{position:fixed;top:0;right:0;height:100%;width:min(380px,100%);background:#fff;z-index:9;padding:22px;overflow:auto;transform:translateX(100%);visibility:hidden;transition:.3s}
+#cart.open{transform:none;visibility:visible;box-shadow:-10px 0 40px #0004}
+.line{padding:12px 0;border-bottom:1px solid #ddd}
+.q{width:28px;height:28px;border-radius:50%;border:1px solid var(--g);background:none;cursor:pointer}
+@keyframes in{from{opacity:0;transform:translateY(25px)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:850px){
+.hero,form{grid-template-columns:minmax(0,1fr)}
+#burger{display:block}
+#links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--g);flex-direction:column;padding:18px 5%}
+#links.open{display:flex}}
+@media(max-width:600px){
+ nav{gap:12px;padding:12px 4%}
+ .logo{font-size:1.3rem}
+ .hero{min-height:0}
+ .hero>div{padding:42px 7%}
+ section{padding:48px 5%}
+ h2{font-size:1.7rem}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .feature{width:100%;max-width:360px}
+ #galleryViewer{width:94vw;max-height:92vh}
+ .viewer-image{height:48vh}
+ .viewer-content{padding:14px}
+ iframe{height:280px}
+ #float{right:14px;bottom:14px;width:54px;height:54px;font-size:1.8rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+ <a class="logo" href="#home">Crave Nest</a>
+ <div id="links"><a href="#home">Home</a><a href="#about">About Us</a><a href="#menu">Menu</a><a href="#reserve">Reservations</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+ <button class="icon" id="sbtn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+ <button class="icon" id="cbtn" aria-label="Open cart"><i class="fa-solid fa-cart-shopping"></i> <span id="count">0</span></button>
+ <button class="icon" id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+ <input id="search" type="search" aria-label="Search dishes" placeholder="Search dishes, e.g. pizza or pasta">
+</nav>
+
+<header class="hero" id="home">
+ <div class="left">
+  <h1>Fresh Bites, Pure Taste – Welcome to Crave Nest</h1>
+  <p>Hot pizzas, juicy burgers and comfort food, cooked when you order.</p>
+  <a class="btn" href="#menu">Order Your Favorite</a>
+  <a class="wa" href="https://wa.me/919385857141?text=Hello%20Crave%20Nest" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+  <p>🌿 Fresh ingredients, prepared daily</p>
+ </div>
+ <div class="right">
+  <div class="pic hero-illustration" role="img" aria-label="Cartoon illustration of the Crave Nest restaurant">
+   <img class="restaurant-cartoon" src="./images/crave-nest-cartoon.png" alt="Cartoon illustration of the Crave Nest restaurant" decoding="async">
+  </div>
+  <div class="feature">
+    <div class="pic">🍕<img src="./images/pizza.jpg" alt="Freshly baked pizza"></div>
+   <div><b>Farmhouse Pizza</b><br>₹299<br><button class="btn dark" onclick="add(0)">Add to Cart</button></div>
+  </div>
+  <p>From our kitchen to your door, warm and fresh.</p>
+ </div>
+</header>
+
+<section id="about"><h2>About Crave Nest</h2><p>Crave Nest is a neighbourhood kitchen for people who want good food without fuss. We prepare every order with fresh ingredients, generous portions, and flavors made to bring people together. Whether you're stopping by for a relaxed meal, planning a get-together, or ordering at home, our team is here to make it delicious and welcoming. Dine in, reserve a table or order on WhatsApp.</p></section>
+<section class="alt" id="menu"><h2>Food &amp; Drinks</h2><div class="chips" id="chips"></div><p id="searchStatus" role="status" aria-live="polite" hidden></p><div class="grid" id="items"></div></section>
+<section><h2>Popular Dishes</h2><div class="grid" id="popular"></div></section>
+<section class="alt"><h2>Special Offers</h2><div class="grid">
+ <div class="offer"><h3>Family Feast</h3><p>2 pizzas, 1 starter and 4 drinks. Ask us for today's price.</p><a class="btn wa" href="https://wa.me/919385857141?text=Hello%20Crave%20Nest%2C%20please%20tell%20me%20about%20the%20Family%20Feast." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div>
+ <div class="offer"><h3>Weekday Lunch</h3><p>Pasta or sandwich with a drink. Ask us for today's price.</p><a class="btn wa" href="https://wa.me/919385857141?text=Hello%20Crave%20Nest%2C%20please%20tell%20me%20about%20the%20Weekday%20Lunch." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div>
+</div></section>
+<section><h2>Food Categories</h2><div class="chips" id="cats"></div></section>
+
+<section class="alt" id="reserve"><h2>Reservations</h2>
+ <form id="form">
+  <input name="Name" placeholder="Your name" required>
+  <input name="Phone" type="tel" placeholder="10-digit phone" pattern="[0-9]{10}" required>
+  <input name="Date" type="date" required aria-label="Date">
+  <input name="Time" type="time" required aria-label="Time">
+  <select name="Guests" class="full"><option>2 guests</option><option>1 guest</option><option>3-4 guests</option><option>5+ guests</option></select>
+  <textarea name="Note" class="full" placeholder="Special request (optional)"></textarea>
+  <button class="btn dark full">Request table on WhatsApp</button>
+ </form>
+</section>
+
+<section id="gallery" class="alt">
+ <h2>From Our Kitchen</h2>
+ <p>Take a closer look at the fresh bites and cozy moments at Crave Nest.</p>
+ <div class="gallery-filters" id="galleryFilters" aria-label="Filter gallery photos"></div>
+ <div class="grid gallery-grid" id="gal"></div>
+</section>
+<dialog id="galleryViewer" aria-label="Gallery photo viewer">
+ <img class="viewer-image" id="viewerImage" alt="">
+ <div class="viewer-content">
+  <div class="viewer-controls">
+   <button class="icon" id="viewerPrev" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+   <span id="viewerCount"></span>
+   <button class="icon" id="viewerNext" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+   <button class="icon viewer-close" id="viewerClose" aria-label="Close photo viewer"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <h3 id="viewerTitle"></h3>
+  <p id="viewerDescription"></p>
+ </div>
+</dialog>
+<section class="alt"><h2>Customer Reviews</h2><div class="grid">
+ <div class="card"><div class="body">★★★★★<p>Sample review: replace with a real customer's words.</p></div></div>
+ <div class="card"><div class="body">★★★★★<p>Sample review: replace with a real customer's words.</p></div></div>
+</div></section>
+
+<section id="contact"><h2>Location and Contact</h2>
+ <p id="addr"></p>
+ <iframe id="map" title="Crave Nest location" loading="lazy"></iframe>
+ <a class="btn dark" id="dir" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+ <a class="btn wa" href="https://wa.me/919385857141?text=Hello%20Crave%20Nest" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+</section>
+
+<footer><div class="row"><span class="logo">Crave Nest</span><a class="wa" href="https://wa.me/919385857141?text=Hello%20Crave%20Nest" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></div><p>Fresh bites, pure taste.</p></footer>
+<a id="float" class="wa" href="https://wa.me/919385857141?text=Hello%20Crave%20Nest" target="_blank" rel="noopener noreferrer" aria-label="Chat with Crave Nest on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+<aside id="cart" aria-label="Cart">
+ <div class="row"><h2>Your cart</h2><button class="icon" id="close" aria-label="Close cart">✕</button></div>
+ <div id="lines"></div>
+ <p class="row">Subtotal <b id="sub"></b></p>
+ <p class="row">Total <b id="total"></b></p>
+ <button class="btn dark" id="order"><i class="fa-brands fa-whatsapp"></i> Order via WhatsApp</button>
+</aside>
+
+<script>
+// ===== EDIT THESE THREE LINES =====
+const PHONE = "919385857141";
+const MAP_QUERY = "Crave Nest restaurant, India";
+// ==================================
+
+// name, category, price, rating, description, emoji
+const food = [
+ ["Farmhouse Pizza","Pizza",299,4.8,"Veggies and mozzarella","🍕"],
+ ["Chicken Tikka Pizza","Pizza",349,4.7,"Spiced chicken and onion","🍕"],
+ ["Classic Burger","Burgers",179,4.6,"Crisp patty and house sauce","🍔"],
+ ["Alfredo Pasta","Pasta",229,4.5,"Creamy white sauce","🍝"],
+ ["Grilled Sandwich","Sandwiches",149,4.4,"Cheese and vegetables","🥪"],
+ ["Peri Peri Fries","Starters",129,4.5,"Hot and crunchy","🍟"],
+ ["Chocolate Brownie","Desserts",139,4.9,"Warm and fudgy","🍰"],
+ ["Mint Lime Cooler","Beverages",89,4.6,"Chilled and zesty","🥤"]
+];
+const cats = ["All",...new Set(food.map(f=>f[1]))];
+const $ = id => document.getElementById(id);
+const cart = {};
+let cat = "All";
+
+function openWA(text){
+ window.location.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+}
+
+const foodImages = [
+ "./images/pizza.jpg",
+ "./images/chicken-pizza.jpg",
+ "./images/burger.jpg",
+ "./images/pasta.jpg",
+ "./images/sandwich.jpg",
+ "./images/fries.jpg",
+ "./images/brownie.jpg",
+ "./images/cooler.jpg"
+];
+const card = (f,i) => `<article class="card food-card food-card-${i}"><div class="pic">${f[5]}<img src="${foodImages[i]}" alt="${f[0]}" loading="lazy"></div><div class="body"><b>${f[0]}</b><p>${f[4]}</p><p class="row"><b>₹${f[2]}</b><span>★ ${f[3]}</span></p><button class="btn dark" onclick="add(${i})">Add to Cart</button></div></article>`;
+
+function menu(){
+ const q = $("search").value.trim().toLowerCase();
+ const matches = food.map((f,i)=>({food:f,index:i})).filter(({food:f})=>{
+  const matchesCategory=cat==="All"||f[1]===cat;
+  const matchesQuery=!q||f.slice(0,5).join(" ").toLowerCase().includes(q);
+  return matchesCategory&&matchesQuery;
+ });
+ $("items").innerHTML = matches.map(({food:f,index})=>card(f,index)).join("") || "<p>No dishes found. Try another search or category.</p>";
+ $("searchStatus").hidden=!q;
+ $("searchStatus").textContent=q?`${matches.length} ${matches.length===1?"dish":"dishes"} found for “${$("search").value.trim()}”.`:"";
+ $("chips").innerHTML = cats.map(c=>`<button class="btn ${c==cat?"on":""}" onclick="pick('${c}')">${c}</button>`).join("");
+}
+function pick(c){cat=c;$("search").value="";menu()}
+$("cats").innerHTML = cats.slice(1).map(c=>`<a class="btn" href="#menu" onclick="pick('${c}')">${c}</a>`).join("");
+$("popular").innerHTML = [0,2,6].map(i=>card(food[i],i)).join("");
+const galleryPhotos = [
+ {title:"Fresh from the oven",category:"Pizza",description:"Golden crust, rich tomato and melted cheese—made fresh to order.",src:"./images/pizza.jpg"},
+ {title:"Our signature burger",category:"Burgers",description:"A juicy, stacked favorite with crisp greens and our house-style finish.",src:"./images/burger.jpg"},
+ {title:"Pasta made for sharing",category:"Pasta",description:"Comforting, freshly prepared pasta with a generous sprinkle of herbs.",src:"./images/pasta.jpg"},
+ {title:"A cozy table for two",category:"Our Space",description:"Settle in, take your time and make yourself at home.",src:"./images/restaurant.jpg"},
+ {title:"Something sweet",category:"Desserts",description:"A rich chocolate treat for the perfect end to your meal.",src:"./images/brownie.jpg"},
+ {title:"A colorful spread",category:"Our Space",description:"Good food and good company belong together.",src:"./images/food-spread.jpg"}
+];
+let galleryFilter = "All";
+let activeGalleryPhotos = galleryPhotos;
+let activePhotoIndex = 0;
+function renderGallery(){
+ const filters = ["All",...new Set(galleryPhotos.map(photo=>photo.category))];
+ $("galleryFilters").innerHTML = filters.map(filter=>`<button class="btn ${filter===galleryFilter?"on":""}" type="button" aria-pressed="${filter===galleryFilter}" onclick="filterGallery('${filter}')">${filter}</button>`).join("");
+ activeGalleryPhotos = galleryFilter==="All" ? galleryPhotos : galleryPhotos.filter(photo=>photo.category===galleryFilter);
+ $("gal").innerHTML = activeGalleryPhotos.map((photo,index)=>`<article class="card" role="button" tabindex="0" aria-label="View ${photo.title}" onclick="showGalleryPhoto(${index})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showGalleryPhoto(${index})}"><div class="pic"><img src="${photo.src}" alt="${photo.title}" loading="lazy"></div><div class="body"><b>${photo.title}</b><p>${photo.category}</p></div></article>`).join("");
+}
+function filterGallery(filter){galleryFilter=filter;renderGallery()}
+function showGalleryPhoto(index){
+ activePhotoIndex=index;
+ const photo=activeGalleryPhotos[activePhotoIndex];
+ $("viewerImage").src=photo.src;
+ $("viewerImage").alt=photo.title;
+ $("viewerTitle").textContent=photo.title;
+ $("viewerDescription").textContent=photo.description;
+ $("viewerCount").textContent=`${activePhotoIndex+1} / ${activeGalleryPhotos.length}`;
+ if(!$("galleryViewer").open) $("galleryViewer").showModal();
+}
+function stepGalleryPhoto(direction){
+ activePhotoIndex=(activePhotoIndex+direction+activeGalleryPhotos.length)%activeGalleryPhotos.length;
+ showGalleryPhoto(activePhotoIndex);
+}
+$("viewerPrev").onclick=()=>stepGalleryPhoto(-1);
+$("viewerNext").onclick=()=>stepGalleryPhoto(1);
+$("viewerClose").onclick=()=>$("galleryViewer").close();
+$("galleryViewer").addEventListener("click",event=>{if(event.target===$("galleryViewer")) $("galleryViewer").close()});
+document.addEventListener("keydown",event=>{
+ if(!$("galleryViewer").open) return;
+ if(event.key==="ArrowLeft") stepGalleryPhoto(-1);
+ if(event.key==="ArrowRight") stepGalleryPhoto(1);
+});
+renderGallery();
+
+const sum = () => Object.entries(cart).reduce((s,[i,n])=>s+food[i][2]*n,0);
+function draw(){
+ $("lines").innerHTML = Object.entries(cart).map(([i,n])=>`<div class="line"><div class="row"><b>${food[i][0]}</b><span>₹${food[i][2]*n}</span></div><button class="q" onclick="change(${i},-1)">−</button> ${n} <button class="q" onclick="change(${i},1)">+</button> <button class="icon" onclick="change(${i},-${n})" aria-label="Remove"><i class="fa-solid fa-trash"></i></button></div>`).join("") || "<p>Your cart is empty. Add a dish from the menu.</p>";
+ $("count").textContent = Object.values(cart).reduce((a,b)=>a+b,0);
+ $("sub").textContent = $("total").textContent = "₹"+sum();
+}
+function change(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];draw()}
+function add(i){change(i,1);$("cart").classList.add("open")}
+
+$("order").onclick = () => {
+ if(!sum()) return alert("Your cart is empty");
+ const list = Object.entries(cart).map(([i,n])=>`• ${food[i][0]} x ${n} = ₹${food[i][2]*n}`).join("\n");
+ openWA(`Hello Crave Nest, I would like to order:\n${list}\n\nTotal: ₹${sum()}`);
+};
+$("form").onsubmit = e => {
+ e.preventDefault();
+ openWA("Table reservation request\n"+[...new FormData(e.target)].map(([k,v])=>`${k}: ${v||"-"}`).join("\n"));
+};
+$("form").Date.min = new Date().toLocaleDateString("en-CA");
+$("cbtn").onclick = () => $("cart").classList.add("open");
+$("close").onclick = () => $("cart").classList.remove("open");
+$("burger").onclick = () => $("links").classList.toggle("open");
+$("links").onclick = () => $("links").classList.remove("open");
+ $("sbtn").setAttribute("aria-expanded","false");
+$("sbtn").onclick = () => {
+ const s=$("search");
+ const open=!s.classList.contains("open");
+ s.classList.toggle("open",open);
+ $("sbtn").setAttribute("aria-expanded",String(open));
+ if(open){
+  $("menu").scrollIntoView({behavior:"smooth",block:"start"});
+  s.focus({preventScroll:true});
+ }else{
+  s.blur();
+ }
+};
+$("search").oninput = () => {cat="All";menu()};
+$("search").onkeydown = event => {
+ if(event.key==="Escape"){
+  $("search").classList.remove("open");
+  $("sbtn").setAttribute("aria-expanded","false");
+  $("sbtn").focus();
+ }
+};
+
+$("addr").textContent = `Search Google Maps for ${MAP_QUERY}. This is a general search, not a confirmed street address.`;
+$("map").src = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=13&output=embed`;
+$("dir").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`;
+
+menu();draw();
+</script>
+</body>
+</html>
